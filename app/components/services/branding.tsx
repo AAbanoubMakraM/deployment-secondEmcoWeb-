@@ -3,45 +3,63 @@ import { useEffect, useRef, useState } from "react";
 
 
 export default function Branding() {
-  const [bgColor, setBgColor] = useState('bg-transparent');
-
+ 
   const [opacity, setOpacity] = useState(0);
-  const [scrollY, setScrollY] = useState(0);
-
+ 
 
   
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+     const sectionRef = useRef<HTMLDivElement>(null);
+
+
+
 
 
   useEffect(() => {
     const handleScroll = () => {
-         const currentScrollY = window.scrollY;
-      setScrollY(currentScrollY);
 
 
+      if (!sectionRef.current) return;
+
+        const rect = sectionRef.current.getBoundingClientRect();
+       const elementTop = rect.top + window.scrollY; 
       
       
+        const fadeDistance = 300; // how many px of scroll the fade takes — this one's fine as a constant
+      const scrolledPast = window.scrollY - elementTop;
 
-       const startScroll = 11200;  
-      const endScroll = 11900 ;
-      
-
-
-      
-
-      
-      if (currentScrollY > startScroll) {
-         const progress = Math.min(1, (currentScrollY - startScroll) / (endScroll - startScroll));
-        // Reversed: 1 → 0 (fades out)
-        const reversedProgress = 1 - progress;
-        setOpacity(reversedProgress);     
-        setBgColor('bg-black/70');
+       if (scrolledPast > 0) {
+        const progress = Math.min(1, scrolledPast / fadeDistance);
+        setOpacity(1 - progress);
       } else {
         setOpacity(1);
-        setBgColor('bg-transparent');
       }
+
+      //    const currentScrollY = window.scrollY;
+      // setScrollY(currentScrollY);
+
+
+      
+      
+
+      //  const startScroll = 11200;  
+      // const endScroll = 11900 ;
+      
+
+
+      
+
+      
+      // if (currentScrollY > startScroll) {
+      //    const progress = Math.min(1, (currentScrollY - startScroll) / (endScroll - startScroll));
+      //   // Reversed: 1 → 0 (fades out)
+      //   const reversedProgress = 1 - progress;
+      //   setOpacity(reversedProgress);     
+      //   setBgColor('bg-black/70');
+      // } else {
+      //   setOpacity(1);
+      //   setBgColor('bg-transparent');
+      // }
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -51,7 +69,17 @@ export default function Branding() {
 
   return (
     <>
-      <section
+      
+      
+      <div   
+       className="relative h-[200vh]" 
+      ref={sectionRef}
+       >
+
+
+
+
+  <section
   className="sticky top-0 h-screen flex items-start justify-start z-10 overflow-hidden pt-20   "
 >
     
@@ -283,7 +311,18 @@ export default function Branding() {
 
 
   </div>
-</section>
+       </section>
+
+
+
+
+
+
+
+      </div>
+      
+      
+    
 
 
 

@@ -67,7 +67,7 @@ export default function AnotherPage() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="w-full px-10 md:px-16">
         <img
-          src="/IMG_5651.png"
+          src="/IMG_5651.PNG"
           alt="GFH Annual Report 2024"
           className="w-full h-auto object-cover"
         />
@@ -84,7 +84,18 @@ export default function AnotherPage() {
 
 
    
-      {/* <motion.div
+     
+
+ 
+
+
+ 
+      <AnimatedImageProps  src="/secondwc.PNG" alt="Image 1" />
+
+ 
+
+
+ {/* <motion.div
       ref={ref}
       style={{ y, opacity }}
       className="w-full px-10 md:px-16"
@@ -96,17 +107,6 @@ export default function AnotherPage() {
       />
     </motion.div>
     */}
-
- 
-
-
- 
-      <AnimatedImageProps  src="/secondwc.PNG" alt="Image 1" />
-
- 
-
-
-
 
 
 

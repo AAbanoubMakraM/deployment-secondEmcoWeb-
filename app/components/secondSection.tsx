@@ -67,7 +67,7 @@ export default function SecondSection() {
   <div
     className="absolute inset-0 bg-cover bg-center bg-no-repeat"
     style={{ 
-      backgroundImage: "url('/IMG_5651.png')",
+      backgroundImage: "url('/IMG_5651.PNG')",
     }}
   />
   
